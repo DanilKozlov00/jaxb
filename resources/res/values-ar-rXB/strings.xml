@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="Test">‏‮Test‬‏</string>
+    <string name="car_permission_desc_diag">‏‮Access‬‏ ‏‮your‬‏ ‏‮car\'s‬‏ ‏‮Diag.‬‏</string>
+    <string name="car_permission_desc_factoryreset">‏‮Reset‬‏ ‏‮to‬‏ ‏‮Factory‬‏ ‏‮Default‬‏</string>
+    <string name="car_permission_desc_geelyfactory">‏‮Access‬‏ ‏‮your‬‏ ‏‮car\'s‬‏ ‏‮GeelyFactory.‬‏</string>
+    <string name="car_permission_desc_gnss">‏‮Access‬‏ ‏‮your‬‏ ‏‮car\'s‬‏ ‏‮Geely‬‏ ‏‮GNSS.‬‏</string>
+    <string name="car_permission_desc_persistence">‏‮Access‬‏ ‏‮your‬‏ ‏‮car\'s‬‏ ‏‮Persistence.‬‏</string>
+    <string name="car_permission_desc_power">‏‮Access‬‏ ‏‮your‬‏ ‏‮car\'s‬‏ ‏‮Power.‬‏</string>
+    <string name="car_permission_desc_rawnet">‏‮Access‬‏ ‏‮your‬‏ ‏‮car\'s‬‏ ‏‮RawNet‬‏ ‏‮Service.‬‏</string>
+    <string name="car_permission_desc_telematics_iplm">‏‮Access‬‏ ‏‮your‬‏ ‏‮car\'s‬‏ ‏‮telematics‬‏ ‏‮iplm.‬‏</string>
+    <string name="car_permission_desc_telematics_temil">‏‮Access‬‏ ‏‮your‬‏ ‏‮car\'s‬‏ ‏‮telematics‬‏ ‏‮temil.‬‏</string>
+    <string name="car_permission_desc_telematics_temmanager">‏‮Access‬‏ ‏‮your‬‏ ‏‮car\'s‬‏ ‏‮telematics‬‏ ‏‮temmanager.‬‏</string>
+    <string name="car_permission_desc_telematics_xcallservice">‏‮Access‬‏ ‏‮your‬‏ ‏‮car\'s‬‏ ‏‮telematics‬‏ ‏‮xcallservice.‬‏</string>
+    <string name="car_permission_desc_wifi">‏‮Access‬‏ ‏‮your‬‏ ‏‮car\'s‬‏ ‏‮Geely‬‏ ‏‮Wi-Fi.‬‏</string>
+    <string name="car_permission_label_diag">‏‮GEELY‬‏ ‏‮Car‬‏ ‏‮Diag‬‏</string>
+    <string name="car_permission_label_factoryreset">‏‮GEELY‬‏ ‏‮Factory‬‏ ‏‮Reset‬‏</string>
+    <string name="car_permission_label_geelyfactory">‏‮Car‬‏ ‏‮GeelyFactory‬‏</string>
+    <string name="car_permission_label_gnss">‏‮Car‬‏ ‏‮Geely‬‏ ‏‮GNSS‬‏</string>
+    <string name="car_permission_label_persistence">‏‮Geely‬‏ ‏‮Car‬‏ ‏‮Persistence‬‏</string>
+    <string name="car_permission_label_power">‏‮GEELY‬‏ ‏‮Car‬‏ ‏‮Power‬‏</string>
+    <string name="car_permission_label_rawnet">‏‮Car‬‏ ‏‮RawNet‬‏ ‏‮Service‬‏</string>
+    <string name="car_permission_label_telematics_iplm">‏‮Car‬‏ ‏‮Telematics‬‏ ‏‮IPLM‬‏</string>
+    <string name="car_permission_label_telematics_temil">‏‮Car‬‏ ‏‮Telematics‬‏ ‏‮Temil‬‏</string>
+    <string name="car_permission_label_telematics_temmanager">‏‮Car‬‏ ‏‮Telematics‬‏ ‏‮Temmanager‬‏</string>
+    <string name="car_permission_label_telematics_xcallservice">‏‮Car‬‏ ‏‮Telematics‬‏ ‏‮Xcallservice‬‏</string>
+    <string name="car_permission_label_wifi">‏‮Car‬‏ ‏‮Geely‬‏ ‏‮Wi-Fi‬‏</string>
+    <string name="geely_car_diag_test">‏‮GEELY‬‏ ‏‮Car‬‏ ‏‮Diag‬‏ ‏‮Test‬‏</string>
+    <string name="geely_car_factoryreset_test">‏‮GEELY‬‏ ‏‮Factory‬‏ ‏‮Reset‬‏ ‏‮Test‬‏</string>
+    <string name="geely_car_geelyfactory">‏‮LGE‬‏ ‏‮Car‬‏ ‏‮GeelyFactory‬‏</string>
+    <string name="geely_car_gnss">‏‮LGE‬‏ ‏‮Car‬‏ ‏‮GNSS‬‏</string>
+    <string name="geely_car_persistence_test">‏‮Geely‬‏ ‏‮Car‬‏ ‏‮Persistence‬‏ ‏‮Test‬‏</string>
+    <string name="geely_car_power_test">‏‮GEELY‬‏ ‏‮Car‬‏ ‏‮Power‬‏ ‏‮Test‬‏</string>
+    <string name="geely_car_rawnet">‏‮LGE‬‏ ‏‮Car‬‏ ‏‮RawNet‬‏ ‏‮Service‬‏</string>
+    <string name="geely_car_telematics_iplm">‏‮LGE‬‏ ‏‮Car‬‏ ‏‮Telematics‬‏ ‏‮IPLM‬‏</string>
+    <string name="geely_car_telematics_temil">‏‮LGE‬‏ ‏‮Car‬‏ ‏‮Telematics‬‏ ‏‮Temil‬‏</string>
+    <string name="geely_car_telematics_temmanager">‏‮LGE‬‏ ‏‮Car‬‏ ‏‮Telematics‬‏ ‏‮Temmanager‬‏</string>
+    <string name="geely_car_telematics_xcallservice">‏‮LGE‬‏ ‏‮Car‬‏ ‏‮Telematics‬‏ ‏‮Xcallservice‬‏</string>
+    <string name="geely_car_wifi">‏‮LGE‬‏ ‏‮Car‬‏ ‏‮WI-Fi‬‏</string>
+</resources>

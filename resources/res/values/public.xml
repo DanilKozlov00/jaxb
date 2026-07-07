@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <public type="string" name="Test" id="0x7f010000" />
+    <public type="string" name="car_permission_desc_diag" id="0x7f010001" />
+    <public type="string" name="car_permission_desc_factoryreset" id="0x7f010002" />
+    <public type="string" name="car_permission_desc_geelyfactory" id="0x7f010003" />
+    <public type="string" name="car_permission_desc_gnss" id="0x7f010004" />
+    <public type="string" name="car_permission_desc_persistence" id="0x7f010005" />
+    <public type="string" name="car_permission_desc_power" id="0x7f010006" />
+    <public type="string" name="car_permission_desc_rawnet" id="0x7f010007" />
+    <public type="string" name="car_permission_desc_telematics_iplm" id="0x7f010008" />
+    <public type="string" name="car_permission_desc_telematics_temil" id="0x7f010009" />
+    <public type="string" name="car_permission_desc_telematics_temmanager" id="0x7f01000a" />
+    <public type="string" name="car_permission_desc_telematics_xcallservice" id="0x7f01000b" />
+    <public type="string" name="car_permission_desc_wifi" id="0x7f01000c" />
+    <public type="string" name="car_permission_label_diag" id="0x7f01000d" />
+    <public type="string" name="car_permission_label_factoryreset" id="0x7f01000e" />
+    <public type="string" name="car_permission_label_geelyfactory" id="0x7f01000f" />
+    <public type="string" name="car_permission_label_gnss" id="0x7f010010" />
+    <public type="string" name="car_permission_label_persistence" id="0x7f010011" />
+    <public type="string" name="car_permission_label_power" id="0x7f010012" />
+    <public type="string" name="car_permission_label_rawnet" id="0x7f010013" />
+    <public type="string" name="car_permission_label_telematics_iplm" id="0x7f010014" />
+    <public type="string" name="car_permission_label_telematics_temil" id="0x7f010015" />
+    <public type="string" name="car_permission_label_telematics_temmanager" id="0x7f010016" />
+    <public type="string" name="car_permission_label_telematics_xcallservice" id="0x7f010017" />
+    <public type="string" name="car_permission_label_wifi" id="0x7f010018" />
+    <public type="string" name="geely_car_diag_test" id="0x7f010019" />
+    <public type="string" name="geely_car_factoryreset_test" id="0x7f01001a" />
+    <public type="string" name="geely_car_geelyfactory" id="0x7f01001b" />
+    <public type="string" name="geely_car_gnss" id="0x7f01001c" />
+    <public type="string" name="geely_car_persistence_test" id="0x7f01001d" />
+    <public type="string" name="geely_car_power_test" id="0x7f01001e" />
+    <public type="string" name="geely_car_rawnet" id="0x7f01001f" />
+    <public type="string" name="geely_car_telematics_iplm" id="0x7f010020" />
+    <public type="string" name="geely_car_telematics_temil" id="0x7f010021" />
+    <public type="string" name="geely_car_telematics_temmanager" id="0x7f010022" />
+    <public type="string" name="geely_car_telematics_xcallservice" id="0x7f010023" />
+    <public type="string" name="geely_car_wifi" id="0x7f010024" />
+    <public type="xml" name="lge_car_plugin" id="0x7f020000" />
+    <public type="xml" name="lge_car_time_config" id="0x7f020001" />
+</resources>

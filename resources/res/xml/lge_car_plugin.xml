@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LgeCarPlugin>
+    <PluginService ServiceClass="com.geely.car.telematics.iplm.CarIplmService"/>
+    <PluginService ServiceClass="com.geely.car.telematics.temil.CarTemilService"/>
+    <PluginService ServiceClass="com.geely.car.telematics.temmanager.CarTemmanagerService"/>
+    <PluginService ServiceClass="com.geely.car.telematics.xcallservice.CarXCallService"/>
+    <PluginService ServiceClass="com.geely.car.power.GeelyCarPowerService"/>
+    <PluginService ServiceClass="com.geely.car.persistence.LocalConfigService"/>
+    <PluginService ServiceClass="com.geely.car.factory.GeelyFactoryService"/>
+    <PluginService ServiceClass="com.geely.car.extendedprofile.GeelyCarExtendedProfileService"/>
+    <PluginService ServiceClass="com.geely.car.rawnet.RawnetService"/>
+    <PluginService ServiceClass="com.geely.car.rawnet.LGEthernetService"/>
+    <PluginService ServiceClass="com.geely.car.wifi.did.GeelyDidService"/>
+    <PluginService ServiceClass="com.geely.car.gnss.did.GeelyGNSSDidService"/>
+    <PluginService ServiceClass="com.geely.car.wifi.power.WifiPowerModeControlService"/>
+    <PluginService ServiceClass="com.geely.car.bluetooth.did.BluetoothDidService"/>
+    <PluginService ServiceClass="com.geely.car.factoryreset.GeelyFactoryResetService"/>
+</LgeCarPlugin>

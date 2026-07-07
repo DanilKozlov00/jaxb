@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="Test">[Ţéšţ one]</string>
+    <string name="car_permission_desc_diag">[Åççéšš ýöûŕ çåŕ\'š Ðîåĝ. one two three]</string>
+    <string name="car_permission_desc_factoryreset">[Ŕéšéţ ţö Fåçţöŕý Ðéƒåûļţ one two three]</string>
+    <string name="car_permission_desc_geelyfactory">[Åççéšš ýöûŕ çåŕ\'š ĜééļýFåçţöŕý. one two three four]</string>
+    <string name="car_permission_desc_gnss">[Åççéšš ýöûŕ çåŕ\'š Ĝééļý ĜÑŠŠ. one two three four]</string>
+    <string name="car_permission_desc_persistence">[Åççéšš ýöûŕ çåŕ\'š Þéŕšîšţéñçé. one two three four]</string>
+    <string name="car_permission_desc_power">[Åççéšš ýöûŕ çåŕ\'š Þöŵéŕ. one two three]</string>
+    <string name="car_permission_desc_rawnet">[Åççéšš ýöûŕ çåŕ\'š ŔåŵÑéţ ŠéŕVîçé. one two three four]</string>
+    <string name="car_permission_desc_telematics_iplm">[Åççéšš ýöûŕ çåŕ\'š ţéļéḿåţîçš îþļḿ. one two three four]</string>
+    <string name="car_permission_desc_telematics_temil">[Åççéšš ýöûŕ çåŕ\'š ţéļéḿåţîçš ţéḿîļ. one two three four]</string>
+    <string name="car_permission_desc_telematics_temmanager">[Åççéšš ýöûŕ çåŕ\'š ţéļéḿåţîçš ţéḿḿåñåĝéŕ. one two three four five]</string>
+    <string name="car_permission_desc_telematics_xcallservice">[Åççéšš ýöûŕ çåŕ\'š ţéļéḿåţîçš хçåļļšéŕVîçé. one two three four five]</string>
+    <string name="car_permission_desc_wifi">[Åççéšš ýöûŕ çåŕ\'š Ĝééļý Ŵî-Fî. one two three four]</string>
+    <string name="car_permission_label_diag">[ĜÉÉĻÝ Çåŕ Ðîåĝ one two three]</string>
+    <string name="car_permission_label_factoryreset">[ĜÉÉĻÝ Fåçţöŕý Ŕéšéţ one two three]</string>
+    <string name="car_permission_label_geelyfactory">[Çåŕ ĜééļýFåçţöŕý one two three]</string>
+    <string name="car_permission_label_gnss">[Çåŕ Ĝééļý ĜÑŠŠ one two three]</string>
+    <string name="car_permission_label_persistence">[Ĝééļý Çåŕ Þéŕšîšţéñçé one two three]</string>
+    <string name="car_permission_label_power">[ĜÉÉĻÝ Çåŕ Þöŵéŕ one two three]</string>
+    <string name="car_permission_label_rawnet">[Çåŕ ŔåŵÑéţ ŠéŕVîçé one two three]</string>
+    <string name="car_permission_label_telematics_iplm">[Çåŕ Ţéļéḿåţîçš ÎÞĻḾ one two three]</string>
+    <string name="car_permission_label_telematics_temil">[Çåŕ Ţéļéḿåţîçš Ţéḿîļ one two three]</string>
+    <string name="car_permission_label_telematics_temmanager">[Çåŕ Ţéļéḿåţîçš Ţéḿḿåñåĝéŕ one two three]</string>
+    <string name="car_permission_label_telematics_xcallservice">[Çåŕ Ţéļéḿåţîçš ×çåļļšéŕVîçé one two three four]</string>
+    <string name="car_permission_label_wifi">[Çåŕ Ĝééļý Ŵî-Fî one two three]</string>
+    <string name="geely_car_diag_test">[ĜÉÉĻÝ Çåŕ Ðîåĝ Ţéšţ one two three]</string>
+    <string name="geely_car_factoryreset_test">[ĜÉÉĻÝ Fåçţöŕý Ŕéšéţ Ţéšţ one two three]</string>
+    <string name="geely_car_geelyfactory">[ĻĜÉ Çåŕ ĜééļýFåçţöŕý one two three]</string>
+    <string name="geely_car_gnss">[ĻĜÉ Çåŕ ĜÑŠŠ one two]</string>
+    <string name="geely_car_persistence_test">[Ĝééļý Çåŕ Þéŕšîšţéñçé Ţéšţ one two three four]</string>
+    <string name="geely_car_power_test">[ĜÉÉĻÝ Çåŕ Þöŵéŕ Ţéšţ one two three]</string>
+    <string name="geely_car_rawnet">[ĻĜÉ Çåŕ ŔåŵÑéţ ŠéŕVîçé one two three]</string>
+    <string name="geely_car_telematics_iplm">[ĻĜÉ Çåŕ Ţéļéḿåţîçš ÎÞĻḾ one two three]</string>
+    <string name="geely_car_telematics_temil">[ĻĜÉ Çåŕ Ţéļéḿåţîçš Ţéḿîļ one two three]</string>
+    <string name="geely_car_telematics_temmanager">[ĻĜÉ Çåŕ Ţéļéḿåţîçš Ţéḿḿåñåĝéŕ one two three four]</string>
+    <string name="geely_car_telematics_xcallservice">[ĻĜÉ Çåŕ Ţéļéḿåţîçš ×çåļļšéŕVîçé one two three four]</string>
+    <string name="geely_car_wifi">[ĻĜÉ Çåŕ ŴÎ-Fî one two]</string>
+</resources>

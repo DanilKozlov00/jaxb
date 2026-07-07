@@ -1,0 +1,20 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android SignApk)
+SHA-256-Digest-Manifest: FjBoujbZ5yiFAS6Xusky6ZITloeU1WCF/y6jLHHjNgE=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: onkaNVasQup6T4MxFkRTsEGMRH/KHKE2Bi+SM1wyto4=
+
+Name: classes.dex
+SHA-256-Digest: 09hrSTY8iBRgaNr9utjSWoicezBX1tCOX/dh3Qj4bcU=
+
+Name: res/xml/lge_car_plugin.xml
+SHA-256-Digest: xK5fxjCPrgBbvLAWH146RVi0+chcFTg7rx0etFK7xx0=
+
+Name: res/xml/lge_car_time_config.xml
+SHA-256-Digest: h9kptG7wb7BZMvxQmOv5riQUJgKtiT9GlbAKJtnt7Cw=
+
+Name: resources.arsc
+SHA-256-Digest: eDC9W8Y9ZeFLPqeZP2mESVbjy/mFei5cj14oo0qLTSY=
+

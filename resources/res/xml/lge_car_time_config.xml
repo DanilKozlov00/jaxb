@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<profiles>
+    <profile>
+        <opinfo operator="hyundai"/>
+        <item name="timezone">Asia/Kolkata
+        </item>
+    </profile>
+    <profile>
+        <opinfo operator="geely"/>
+        <item name="timezone">Asia/Shanghai
+        </item>
+    </profile>
+</profiles>

@@ -1,0 +1,17 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA-256-Digest: qpDzswHlvLCEGinD26wwYqUNHdFvHqiPshfMlMLSBCs=
+
+Name: classes.dex
+SHA-256-Digest: wOuLKkC42jyw4E4+GVn1bhsR1WXzg5DiDWCAWm90Fb0=
+
+Name: res/xml/lge_car_plugin.xml
+SHA-256-Digest: sQP8+E+f/PkW3P8jA2mdRPYsczbbikCkld9Ko9G0S5o=
+
+Name: res/xml/lge_car_time_config.xml
+SHA-256-Digest: Ox4sqH4/uBtTPmlrIX/moBmRLH21cMLG7xl30TLX2rw=
+
+Name: resources.arsc
+SHA-256-Digest: tBzogcPCGgBhdvcn4KAva/GvFyZ6gjHxe/71G0vgOo0=
+

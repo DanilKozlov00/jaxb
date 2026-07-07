@@ -1,0 +1,110 @@
+package com.lge.factory.atcommand;
+
+import android.os.Handler;
+import android.util.Log;
+import android.util.Pair;
+import java.util.HashMap;
+
+/* JADX INFO: loaded from: classes.dex */
+public class AtCmdServer extends Handler {
+    private static final String TAG = "LgeAtCmdServer";
+    private HashMap<String, AtCmdHandler> mAtCmdHandlerMap = new HashMap<>();
+
+    private String clean(String input) {
+        StringBuilder out = new StringBuilder(input.length());
+        int i = 0;
+        while (true) {
+            if (i >= input.length()) {
+                break;
+            }
+            char c = input.charAt(i);
+            if (c == '\"') {
+                int j = input.indexOf(34, i + 1);
+                if (j == -1) {
+                    out.append(input.substring(i, input.length()));
+                    out.append('\"');
+                    break;
+                }
+                out.append(input.substring(i, j + 1));
+                i = j;
+            } else {
+                out.append(Character.toUpperCase(c));
+            }
+            i++;
+        }
+        return out.toString();
+    }
+
+    private Pair<String, String> parse(String input, int from) {
+        String[] mesg = {"", ""};
+        int offset = from;
+        int offset2 = 0;
+        int index = from;
+        while (true) {
+            if (index >= input.length()) {
+                break;
+            }
+            char c = input.charAt(index);
+            if (c == ':' || c == '\r') {
+                if (offset2 < 2) {
+                    mesg[offset2] = input.substring(offset, index);
+                    offset = index;
+                    offset2++;
+                } else {
+                    mesg[0] = "";
+                    mesg[1] = "";
+                    break;
+                }
+            }
+            index++;
+        }
+        if (mesg[0] == "") {
+            mesg[0] = input.substring(from, input.length());
+        }
+        Log.d(TAG, "mesg[0]=" + mesg[0] + ",mesg[1]=" + mesg[1] + ",input=" + input);
+        return new Pair<>(mesg[0], mesg[1]);
+    }
+
+    private AtCmdHandler getAtCmdHandler(String cmd) {
+        AtCmdHandlerList element;
+        AtCmdHandler handler = this.mAtCmdHandlerMap.get(cmd);
+        if (handler == null && (element = AtCmdHandlerList.getAtCmdHandlerList(cmd)) != null) {
+            try {
+                handler = (AtCmdHandler) element.mClass.newInstance();
+                this.mAtCmdHandlerMap.put(cmd, handler);
+                return handler;
+            } catch (IllegalAccessException e) {
+                return handler;
+            } catch (InstantiationException e2) {
+                return handler;
+            }
+        }
+        return handler;
+    }
+
+    public AtCmdResult process(String raw_input) {
+        String input = clean(raw_input);
+        Log.d(TAG, "raw_input:" + raw_input);
+        if (input.equals("")) {
+            return new AtCmdResult(-2);
+        }
+        if (!input.regionMatches(0, "AT+", 0, 3)) {
+            return new AtCmdResult(-2);
+        }
+        Pair<String, String> res = parse(input, 3);
+        String cmd = (String) res.first;
+        String arg = (String) res.second;
+        if (cmd == "") {
+            Log.d(TAG, "no command");
+            return new AtCmdResult(-2);
+        }
+        AtCmdHandler handler = null;
+        if (!cmd.regionMatches(0, "CK_", 0, 3)) {
+            handler = getAtCmdHandler(cmd);
+        }
+        if (handler != null) {
+            return handler.handleCommand(cmd, arg);
+        }
+        return new AtCmdResult(-2);
+    }
+}
