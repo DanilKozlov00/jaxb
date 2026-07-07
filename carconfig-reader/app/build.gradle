@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'dev.carconfig.reader'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'dev.carconfig.reader'
+        minSdk 28
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+}
