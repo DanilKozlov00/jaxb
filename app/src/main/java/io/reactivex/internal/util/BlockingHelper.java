@@ -1,0 +1,34 @@
+package io.reactivex.internal.util;
+
+import io.reactivex.disposables.Disposable;
+import io.reactivex.internal.schedulers.NonBlockingThread;
+import io.reactivex.plugins.RxJavaPlugins;
+import java.util.concurrent.CountDownLatch;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class BlockingHelper {
+    private BlockingHelper() {
+        throw new IllegalStateException("No instances!");
+    }
+
+    public static void a(CountDownLatch countDownLatch, Disposable disposable) {
+        if (countDownLatch.getCount() != 0) {
+            try {
+                a();
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                disposable.dispose();
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException("Interrupted while waiting for subscription to complete.", e);
+            }
+        }
+    }
+
+    public static void a() {
+        if (RxJavaPlugins.c()) {
+            if ((Thread.currentThread() instanceof NonBlockingThread) || RxJavaPlugins.C()) {
+                throw new IllegalStateException("Attempt to block on a Scheduler " + Thread.currentThread().getName() + " that doesn't support blocking operators as they may lead to deadlock");
+            }
+        }
+    }
+}

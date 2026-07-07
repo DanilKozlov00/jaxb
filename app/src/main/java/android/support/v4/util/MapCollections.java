@@ -1,0 +1,579 @@
+package android.support.v4.util;
+
+import android.support.annotation.Nullable;
+import java.lang.reflect.Array;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.Set;
+
+/* JADX INFO: loaded from: classes.dex */
+abstract class MapCollections<K, V> {
+
+    @Nullable
+    MapCollections<K, V>.EntrySet mEntrySet;
+
+    @Nullable
+    MapCollections<K, V>.KeySet mKeySet;
+
+    @Nullable
+    MapCollections<K, V>.ValuesCollection mValues;
+
+    protected abstract void colClear();
+
+    protected abstract Object colGetEntry(int i, int i2);
+
+    protected abstract Map<K, V> colGetMap();
+
+    protected abstract int colGetSize();
+
+    protected abstract int colIndexOfKey(Object obj);
+
+    protected abstract int colIndexOfValue(Object obj);
+
+    protected abstract void colPut(K k, V v);
+
+    protected abstract void colRemoveAt(int i);
+
+    protected abstract V colSetValue(int i, V v);
+
+    MapCollections() {
+    }
+
+    final class ArrayIterator<T> implements Iterator<T> {
+        boolean mCanRemove = false;
+        int mIndex;
+        final int mOffset;
+        int mSize;
+
+        ArrayIterator(int i) {
+            this.mOffset = i;
+            this.mSize = MapCollections.this.colGetSize();
+        }
+
+        @Override // java.util.Iterator
+        public boolean hasNext() {
+            return this.mIndex < this.mSize;
+        }
+
+        @Override // java.util.Iterator
+        public T next() {
+            if (!hasNext()) {
+                throw new NoSuchElementException();
+            }
+            T t = (T) MapCollections.this.colGetEntry(this.mIndex, this.mOffset);
+            this.mIndex++;
+            this.mCanRemove = true;
+            return t;
+        }
+
+        @Override // java.util.Iterator
+        public void remove() {
+            if (!this.mCanRemove) {
+                throw new IllegalStateException();
+            }
+            this.mIndex--;
+            this.mSize--;
+            this.mCanRemove = false;
+            MapCollections.this.colRemoveAt(this.mIndex);
+        }
+    }
+
+    final class MapIterator implements Iterator<Map.Entry<K, V>>, Map.Entry<K, V> {
+        int mEnd;
+        boolean mEntryValid = false;
+        int mIndex = -1;
+
+        MapIterator() {
+            this.mEnd = MapCollections.this.colGetSize() - 1;
+        }
+
+        @Override // java.util.Iterator
+        public boolean hasNext() {
+            return this.mIndex < this.mEnd;
+        }
+
+        @Override // java.util.Iterator
+        public Map.Entry<K, V> next() {
+            if (!hasNext()) {
+                throw new NoSuchElementException();
+            }
+            this.mIndex++;
+            this.mEntryValid = true;
+            return this;
+        }
+
+        @Override // java.util.Iterator
+        public void remove() {
+            if (!this.mEntryValid) {
+                throw new IllegalStateException();
+            }
+            MapCollections.this.colRemoveAt(this.mIndex);
+            this.mIndex--;
+            this.mEnd--;
+            this.mEntryValid = false;
+        }
+
+        @Override // java.util.Map.Entry
+        public K getKey() {
+            if (!this.mEntryValid) {
+                throw new IllegalStateException("This container does not support retaining Map.Entry objects");
+            }
+            return (K) MapCollections.this.colGetEntry(this.mIndex, 0);
+        }
+
+        @Override // java.util.Map.Entry
+        public V getValue() {
+            if (!this.mEntryValid) {
+                throw new IllegalStateException("This container does not support retaining Map.Entry objects");
+            }
+            return (V) MapCollections.this.colGetEntry(this.mIndex, 1);
+        }
+
+        @Override // java.util.Map.Entry
+        public V setValue(V v) {
+            if (!this.mEntryValid) {
+                throw new IllegalStateException("This container does not support retaining Map.Entry objects");
+            }
+            return (V) MapCollections.this.colSetValue(this.mIndex, v);
+        }
+
+        @Override // java.util.Map.Entry
+        public boolean equals(Object obj) {
+            if (!this.mEntryValid) {
+                throw new IllegalStateException("This container does not support retaining Map.Entry objects");
+            }
+            if (!(obj instanceof Map.Entry)) {
+                return false;
+            }
+            Map.Entry entry = (Map.Entry) obj;
+            return ContainerHelpers.equal(entry.getKey(), MapCollections.this.colGetEntry(this.mIndex, 0)) && ContainerHelpers.equal(entry.getValue(), MapCollections.this.colGetEntry(this.mIndex, 1));
+        }
+
+        @Override // java.util.Map.Entry
+        public int hashCode() {
+            if (!this.mEntryValid) {
+                throw new IllegalStateException("This container does not support retaining Map.Entry objects");
+            }
+            Object objColGetEntry = MapCollections.this.colGetEntry(this.mIndex, 0);
+            Object objColGetEntry2 = MapCollections.this.colGetEntry(this.mIndex, 1);
+            return (objColGetEntry2 != null ? objColGetEntry2.hashCode() : 0) ^ (objColGetEntry == null ? 0 : objColGetEntry.hashCode());
+        }
+
+        public String toString() {
+            return getKey() + "=" + getValue();
+        }
+    }
+
+    final class EntrySet implements Set<Map.Entry<K, V>> {
+        EntrySet() {
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean add(Map.Entry<K, V> entry) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean addAll(Collection<? extends Map.Entry<K, V>> collection) {
+            int iColGetSize = MapCollections.this.colGetSize();
+            for (Map.Entry<K, V> entry : collection) {
+                MapCollections.this.colPut(entry.getKey(), entry.getValue());
+            }
+            return iColGetSize != MapCollections.this.colGetSize();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public void clear() {
+            MapCollections.this.colClear();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean contains(Object obj) {
+            if (!(obj instanceof Map.Entry)) {
+                return false;
+            }
+            Map.Entry entry = (Map.Entry) obj;
+            int iColIndexOfKey = MapCollections.this.colIndexOfKey(entry.getKey());
+            if (iColIndexOfKey >= 0) {
+                return ContainerHelpers.equal(MapCollections.this.colGetEntry(iColIndexOfKey, 1), entry.getValue());
+            }
+            return false;
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean containsAll(Collection<?> collection) {
+            Iterator<?> it = collection.iterator();
+            while (it.hasNext()) {
+                if (!contains(it.next())) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean isEmpty() {
+            return MapCollections.this.colGetSize() == 0;
+        }
+
+        @Override // java.util.Set, java.util.Collection, java.lang.Iterable
+        public Iterator<Map.Entry<K, V>> iterator() {
+            return new MapIterator();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean remove(Object obj) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean removeAll(Collection<?> collection) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean retainAll(Collection<?> collection) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public int size() {
+            return MapCollections.this.colGetSize();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public Object[] toArray() {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public <T> T[] toArray(T[] tArr) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean equals(Object obj) {
+            return MapCollections.equalsSetHelper(this, obj);
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public int hashCode() {
+            int iColGetSize = MapCollections.this.colGetSize() - 1;
+            int iHashCode = 0;
+            while (iColGetSize >= 0) {
+                Object objColGetEntry = MapCollections.this.colGetEntry(iColGetSize, 0);
+                Object objColGetEntry2 = MapCollections.this.colGetEntry(iColGetSize, 1);
+                iColGetSize--;
+                iHashCode += (objColGetEntry2 == null ? 0 : objColGetEntry2.hashCode()) ^ (objColGetEntry == null ? 0 : objColGetEntry.hashCode());
+            }
+            return iHashCode;
+        }
+    }
+
+    final class KeySet implements Set<K> {
+        KeySet() {
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean add(K k) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean addAll(Collection<? extends K> collection) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public void clear() {
+            MapCollections.this.colClear();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean contains(Object obj) {
+            return MapCollections.this.colIndexOfKey(obj) >= 0;
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean containsAll(Collection<?> collection) {
+            return MapCollections.containsAllHelper(MapCollections.this.colGetMap(), collection);
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean isEmpty() {
+            return MapCollections.this.colGetSize() == 0;
+        }
+
+        @Override // java.util.Set, java.util.Collection, java.lang.Iterable
+        public Iterator<K> iterator() {
+            return new ArrayIterator(0);
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean remove(Object obj) {
+            int iColIndexOfKey = MapCollections.this.colIndexOfKey(obj);
+            if (iColIndexOfKey < 0) {
+                return false;
+            }
+            MapCollections.this.colRemoveAt(iColIndexOfKey);
+            return true;
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean removeAll(Collection<?> collection) {
+            return MapCollections.removeAllHelper(MapCollections.this.colGetMap(), collection);
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean retainAll(Collection<?> collection) {
+            return MapCollections.retainAllHelper(MapCollections.this.colGetMap(), collection);
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public int size() {
+            return MapCollections.this.colGetSize();
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public Object[] toArray() {
+            return MapCollections.this.toArrayHelper(0);
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public <T> T[] toArray(T[] tArr) {
+            return (T[]) MapCollections.this.toArrayHelper(tArr, 0);
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public boolean equals(Object obj) {
+            return MapCollections.equalsSetHelper(this, obj);
+        }
+
+        @Override // java.util.Set, java.util.Collection
+        public int hashCode() {
+            int iHashCode = 0;
+            for (int iColGetSize = MapCollections.this.colGetSize() - 1; iColGetSize >= 0; iColGetSize--) {
+                Object objColGetEntry = MapCollections.this.colGetEntry(iColGetSize, 0);
+                iHashCode += objColGetEntry == null ? 0 : objColGetEntry.hashCode();
+            }
+            return iHashCode;
+        }
+    }
+
+    final class ValuesCollection implements Collection<V> {
+        ValuesCollection() {
+        }
+
+        @Override // java.util.Collection
+        public boolean add(V v) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override // java.util.Collection
+        public boolean addAll(Collection<? extends V> collection) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override // java.util.Collection
+        public void clear() {
+            MapCollections.this.colClear();
+        }
+
+        @Override // java.util.Collection
+        public boolean contains(Object obj) {
+            return MapCollections.this.colIndexOfValue(obj) >= 0;
+        }
+
+        @Override // java.util.Collection
+        public boolean containsAll(Collection<?> collection) {
+            Iterator<?> it = collection.iterator();
+            while (it.hasNext()) {
+                if (!contains(it.next())) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        @Override // java.util.Collection
+        public boolean isEmpty() {
+            return MapCollections.this.colGetSize() == 0;
+        }
+
+        @Override // java.util.Collection, java.lang.Iterable
+        public Iterator<V> iterator() {
+            return new ArrayIterator(1);
+        }
+
+        @Override // java.util.Collection
+        public boolean remove(Object obj) {
+            int iColIndexOfValue = MapCollections.this.colIndexOfValue(obj);
+            if (iColIndexOfValue < 0) {
+                return false;
+            }
+            MapCollections.this.colRemoveAt(iColIndexOfValue);
+            return true;
+        }
+
+        @Override // java.util.Collection
+        public boolean removeAll(Collection<?> collection) {
+            int iColGetSize = MapCollections.this.colGetSize();
+            int i = 0;
+            boolean z = false;
+            while (i < iColGetSize) {
+                if (collection.contains(MapCollections.this.colGetEntry(i, 1))) {
+                    MapCollections.this.colRemoveAt(i);
+                    i--;
+                    iColGetSize--;
+                    z = true;
+                }
+                i++;
+            }
+            return z;
+        }
+
+        @Override // java.util.Collection
+        public boolean retainAll(Collection<?> collection) {
+            int iColGetSize = MapCollections.this.colGetSize();
+            int i = 0;
+            boolean z = false;
+            while (i < iColGetSize) {
+                if (!collection.contains(MapCollections.this.colGetEntry(i, 1))) {
+                    MapCollections.this.colRemoveAt(i);
+                    i--;
+                    iColGetSize--;
+                    z = true;
+                }
+                i++;
+            }
+            return z;
+        }
+
+        @Override // java.util.Collection
+        public int size() {
+            return MapCollections.this.colGetSize();
+        }
+
+        @Override // java.util.Collection
+        public Object[] toArray() {
+            return MapCollections.this.toArrayHelper(1);
+        }
+
+        @Override // java.util.Collection
+        public <T> T[] toArray(T[] tArr) {
+            return (T[]) MapCollections.this.toArrayHelper(tArr, 1);
+        }
+    }
+
+    public static <K, V> boolean containsAllHelper(Map<K, V> map, Collection<?> collection) {
+        Iterator<?> it = collection.iterator();
+        while (it.hasNext()) {
+            if (!map.containsKey(it.next())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static <K, V> boolean removeAllHelper(Map<K, V> map, Collection<?> collection) {
+        int size = map.size();
+        Iterator<?> it = collection.iterator();
+        while (it.hasNext()) {
+            map.remove(it.next());
+        }
+        return size != map.size();
+    }
+
+    public static <K, V> boolean retainAllHelper(Map<K, V> map, Collection<?> collection) {
+        int size = map.size();
+        Iterator<K> it = map.keySet().iterator();
+        while (it.hasNext()) {
+            if (!collection.contains(it.next())) {
+                it.remove();
+            }
+        }
+        return size != map.size();
+    }
+
+    public Object[] toArrayHelper(int i) {
+        int iColGetSize = colGetSize();
+        Object[] objArr = new Object[iColGetSize];
+        for (int i2 = 0; i2 < iColGetSize; i2++) {
+            objArr[i2] = colGetEntry(i2, i);
+        }
+        return objArr;
+    }
+
+    public <T> T[] toArrayHelper(T[] tArr, int i) {
+        int iColGetSize = colGetSize();
+        Object[] objArr = tArr.length < iColGetSize ? (T[]) ((Object[]) Array.newInstance(tArr.getClass().getComponentType(), iColGetSize)) : tArr;
+        for (int i2 = 0; i2 < iColGetSize; i2++) {
+            objArr[i2] = colGetEntry(i2, i);
+        }
+        if (objArr.length > iColGetSize) {
+            objArr[iColGetSize] = null;
+        }
+        return (T[]) objArr;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:14:0x001e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public static <T> boolean equalsSetHelper(java.util.Set<T> r4, java.lang.Object r5) {
+        /*
+            r0 = 1
+            r1 = 0
+            if (r4 != r5) goto L6
+            r1 = r0
+        L5:
+            return r1
+        L6:
+            boolean r2 = r5 instanceof java.util.Set
+            if (r2 == 0) goto L5
+            java.util.Set r5 = (java.util.Set) r5
+            int r2 = r4.size()     // Catch: java.lang.ClassCastException -> L20 java.lang.NullPointerException -> L22
+            int r3 = r5.size()     // Catch: java.lang.ClassCastException -> L20 java.lang.NullPointerException -> L22
+            if (r2 != r3) goto L1e
+            boolean r2 = r4.containsAll(r5)     // Catch: java.lang.ClassCastException -> L20 java.lang.NullPointerException -> L22
+            if (r2 == 0) goto L1e
+        L1c:
+            r1 = r0
+            goto L5
+        L1e:
+            r0 = r1
+            goto L1c
+        L20:
+            r0 = move-exception
+            goto L5
+        L22:
+            r0 = move-exception
+            goto L5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: android.support.v4.util.MapCollections.equalsSetHelper(java.util.Set, java.lang.Object):boolean");
+    }
+
+    public Set<Map.Entry<K, V>> getEntrySet() {
+        if (this.mEntrySet == null) {
+            this.mEntrySet = new EntrySet();
+        }
+        return this.mEntrySet;
+    }
+
+    public Set<K> getKeySet() {
+        if (this.mKeySet == null) {
+            this.mKeySet = new KeySet();
+        }
+        return this.mKeySet;
+    }
+
+    public Collection<V> getValues() {
+        if (this.mValues == null) {
+            this.mValues = new ValuesCollection();
+        }
+        return this.mValues;
+    }
+}

@@ -1,0 +1,165 @@
+package io.reactivex.internal.operators.maybe;
+
+import io.reactivex.MaybeObserver;
+import io.reactivex.MaybeSource;
+import io.reactivex.disposables.Disposable;
+import io.reactivex.internal.disposables.DisposableHelper;
+import io.reactivex.plugins.RxJavaPlugins;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicReference;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class MaybeTimeoutMaybe<T, U> extends AbstractMaybeWithUpstream<T, T> {
+    final MaybeSource<U> b;
+    final MaybeSource<? extends T> c;
+
+    public MaybeTimeoutMaybe(MaybeSource<T> maybeSource, MaybeSource<U> maybeSource2, MaybeSource<? extends T> maybeSource3) {
+        super(maybeSource);
+        this.b = maybeSource2;
+        this.c = maybeSource3;
+    }
+
+    @Override // io.reactivex.Maybe
+    protected void b(MaybeObserver<? super T> maybeObserver) {
+        TimeoutMainMaybeObserver timeoutMainMaybeObserver = new TimeoutMainMaybeObserver(maybeObserver, this.c);
+        maybeObserver.onSubscribe(timeoutMainMaybeObserver);
+        this.b.a(timeoutMainMaybeObserver.b);
+        this.a.a(timeoutMainMaybeObserver);
+    }
+
+    static final class TimeoutMainMaybeObserver<T, U> extends AtomicReference<Disposable> implements MaybeObserver<T>, Disposable {
+        private static final long serialVersionUID = -5955289211445418871L;
+        final MaybeObserver<? super T> a;
+        final TimeoutOtherMaybeObserver<T, U> b = new TimeoutOtherMaybeObserver<>(this);
+        final MaybeSource<? extends T> c;
+        final TimeoutFallbackMaybeObserver<T> d;
+
+        TimeoutMainMaybeObserver(MaybeObserver<? super T> maybeObserver, MaybeSource<? extends T> maybeSource) {
+            this.a = maybeObserver;
+            this.c = maybeSource;
+            this.d = maybeSource != null ? new TimeoutFallbackMaybeObserver<>(maybeObserver) : null;
+        }
+
+        @Override // io.reactivex.disposables.Disposable
+        public void dispose() {
+            DisposableHelper.dispose(this);
+            DisposableHelper.dispose(this.b);
+            TimeoutFallbackMaybeObserver<T> timeoutFallbackMaybeObserver = this.d;
+            if (timeoutFallbackMaybeObserver != null) {
+                DisposableHelper.dispose(timeoutFallbackMaybeObserver);
+            }
+        }
+
+        @Override // io.reactivex.disposables.Disposable
+        public boolean isDisposed() {
+            return DisposableHelper.isDisposed(get());
+        }
+
+        @Override // io.reactivex.MaybeObserver, io.reactivex.SingleObserver
+        public void onSubscribe(Disposable disposable) {
+            DisposableHelper.setOnce(this, disposable);
+        }
+
+        @Override // io.reactivex.MaybeObserver, io.reactivex.SingleObserver
+        public void onSuccess(T t) {
+            DisposableHelper.dispose(this.b);
+            if (getAndSet(DisposableHelper.DISPOSED) != DisposableHelper.DISPOSED) {
+                this.a.onSuccess(t);
+            }
+        }
+
+        @Override // io.reactivex.MaybeObserver, io.reactivex.SingleObserver
+        public void onError(Throwable th) {
+            DisposableHelper.dispose(this.b);
+            if (getAndSet(DisposableHelper.DISPOSED) != DisposableHelper.DISPOSED) {
+                this.a.onError(th);
+            } else {
+                RxJavaPlugins.a(th);
+            }
+        }
+
+        @Override // io.reactivex.MaybeObserver
+        public void onComplete() {
+            DisposableHelper.dispose(this.b);
+            if (getAndSet(DisposableHelper.DISPOSED) != DisposableHelper.DISPOSED) {
+                this.a.onComplete();
+            }
+        }
+
+        public void a(Throwable th) {
+            if (DisposableHelper.dispose(this)) {
+                this.a.onError(th);
+            } else {
+                RxJavaPlugins.a(th);
+            }
+        }
+
+        public void a() {
+            if (DisposableHelper.dispose(this)) {
+                if (this.c == null) {
+                    this.a.onError(new TimeoutException());
+                } else {
+                    this.c.a(this.d);
+                }
+            }
+        }
+    }
+
+    static final class TimeoutOtherMaybeObserver<T, U> extends AtomicReference<Disposable> implements MaybeObserver<Object> {
+        private static final long serialVersionUID = 8663801314800248617L;
+        final TimeoutMainMaybeObserver<T, U> a;
+
+        TimeoutOtherMaybeObserver(TimeoutMainMaybeObserver<T, U> timeoutMainMaybeObserver) {
+            this.a = timeoutMainMaybeObserver;
+        }
+
+        @Override // io.reactivex.MaybeObserver, io.reactivex.SingleObserver
+        public void onSubscribe(Disposable disposable) {
+            DisposableHelper.setOnce(this, disposable);
+        }
+
+        @Override // io.reactivex.MaybeObserver, io.reactivex.SingleObserver
+        public void onSuccess(Object obj) {
+            this.a.a();
+        }
+
+        @Override // io.reactivex.MaybeObserver, io.reactivex.SingleObserver
+        public void onError(Throwable th) {
+            this.a.a(th);
+        }
+
+        @Override // io.reactivex.MaybeObserver
+        public void onComplete() {
+            this.a.a();
+        }
+    }
+
+    static final class TimeoutFallbackMaybeObserver<T> extends AtomicReference<Disposable> implements MaybeObserver<T> {
+        private static final long serialVersionUID = 8663801314800248617L;
+        final MaybeObserver<? super T> a;
+
+        TimeoutFallbackMaybeObserver(MaybeObserver<? super T> maybeObserver) {
+            this.a = maybeObserver;
+        }
+
+        @Override // io.reactivex.MaybeObserver, io.reactivex.SingleObserver
+        public void onSubscribe(Disposable disposable) {
+            DisposableHelper.setOnce(this, disposable);
+        }
+
+        @Override // io.reactivex.MaybeObserver, io.reactivex.SingleObserver
+        public void onSuccess(T t) {
+            this.a.onSuccess(t);
+        }
+
+        @Override // io.reactivex.MaybeObserver, io.reactivex.SingleObserver
+        public void onError(Throwable th) {
+            this.a.onError(th);
+        }
+
+        @Override // io.reactivex.MaybeObserver
+        public void onComplete() {
+            this.a.onComplete();
+        }
+    }
+}

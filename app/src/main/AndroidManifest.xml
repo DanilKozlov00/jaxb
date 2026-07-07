@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sharedUserId="android.uid.system"
+    android:versionCode="119"
+    android:versionName="2.0.20134118.119"
+    android:compileSdkVersion="28"
+    android:compileSdkVersionCodename="9"
+    package="com.ecarx.config"
+    platformBuildVersionCode="119"
+    platformBuildVersionName="2.0.20134118.119">
+    <uses-sdk
+        android:minSdkVersion="18"
+        android:targetSdkVersion="28"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.car.permission.CAR_VENDOR_EXTENSION"/>
+    <uses-permission android:name="android.permission.READ_LOGS"/>
+    <uses-permission android:name="ecarx.permission.PUSH"/>
+    <uses-permission android:name="android.permission.BROADCAST_STICKY"/>
+    <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <application
+        android:theme="@style/AppTheme"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:name="com.tencent.bugly.beta.tinker.TinkerPatchReflectApplication"
+        android:allowBackup="true"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:appComponentFactory="android.support.v4.app.CoreComponentFactory">
+        <receiver
+            android:name="com.ecarx.NetStatusReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="com.ecarx.push.BuildInfo.APP_KEY"
+            android:value="f7450fa6851cfa393eb871e5466d1c71"/>
+        <meta-data
+            android:name="com.ecarx.push.BuildInfo.APP_SECRET"
+            android:value="a9a6b759e7954d5fafe5ed463633aa6e"/>
+        <activity android:name="com.ecarx.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <data
+                    android:scheme="scscheme"
+                    android:host="ecarx.com.cn"
+                    android:path="/config/test"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.bugly.beta.ui.BetaActivity"
+            android:configChanges="screenSize|orientation|keyboardHidden|locale"/>
+        <provider
+            android:name="android.support.v4.content.FileProvider"
+            android:exported="false"
+            android:authorities="com.ecarx.config.fileProvider"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths"/>
+        </provider>
+        <receiver android:name="com.ecarx.starter.ServiceStarter">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.ecarx.reception.ReceptionReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="ecarx.intent.action.LOG_UPLOAD"/>
+                <action android:name="com.ecarx.config.action.DEBUG_TOOLS"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.ecarx.reception.ReceptionService"
+            android:enabled="true"
+            android:exported="true"/>
+        <service
+            android:name="com.ecarx.reception.DebugToolsService"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.ecarx.config.action.DEBUG_TOOLS"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.ecarx.changeenv.ChangeEnvService"
+            android:enabled="true"
+            android:exported="true"/>
+        <receiver android:name="com.ecarx.mqtt.PushReceiver">
+            <intent-filter>
+                <action android:name="ecarx.intent.action.PUSH_RECEIVER"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.ecarx.uploadlog.UploadService"
+            android:enabled="true"
+            android:exported="true"/>
+        <activity android:name="com.ecarx.config_plugin.ConfigActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <data
+                    android:scheme="scscheme"
+                    android:host="ecarx.com.cn"
+                    android:path="/config/test"/>
+            </intent-filter>
+        </activity>
+        <service android:name="com.ecarx.config_plugin.ReportService">
+            <intent-filter>
+                <action android:name="ecarx.intent.action.GKUICONFIG_SERVICE"/>
+                <category android:name="ecarx.intent.category.GKUICONFIG_SERVER"/>
+            </intent-filter>
+        </service>
+        <provider
+            android:name="com.ecarx.config_plugin.ConfigProvider"
+            android:exported="true"
+            android:authorities="com.ecarx.config.ConfigProvider"/>
+        <provider
+            android:name="com.tencent.bugly.beta.utils.BuglyFileProvider"
+            android:exported="false"
+            android:authorities="com.ecarx.config.fileProvider"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths"/>
+        </provider>
+        <service
+            android:name="com.tencent.bugly.beta.tinker.TinkerResultService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.tencent.tinker.lib.service.TinkerPatchService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"
+            android:process=":patch"/>
+        <service
+            android:name="com.tencent.tinker.lib.service.TinkerPatchService.InnerService"
+            android:exported="false"
+            android:process=":patch"/>
+        <service
+            android:name="com.tencent.tinker.lib.service.DefaultTinkerResultService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_00"/>
+        <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_01"/>
+        <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_02"/>
+        <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_03"/>
+        <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_04"/>
+        <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_05"/>
+        <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_06"/>
+        <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_07"/>
+        <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_08"/>
+        <activity android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_09"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_00_T"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_01_T"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.STDStub_02_T"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_00"
+            android:launchMode="singleTop"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_01"
+            android:launchMode="singleTop"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_02"
+            android:launchMode="singleTop"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_03"
+            android:launchMode="singleTop"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_04"
+            android:launchMode="singleTop"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_05"
+            android:launchMode="singleTop"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_06"
+            android:launchMode="singleTop"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_07"
+            android:launchMode="singleTop"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_08"
+            android:launchMode="singleTop"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_09"
+            android:launchMode="singleTop"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_00_T"
+            android:launchMode="singleTop"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_01_T"
+            android:launchMode="singleTop"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTStub_02_T"
+            android:launchMode="singleTop"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_00"
+            android:launchMode="singleTask"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_01"
+            android:launchMode="singleTask"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_02"
+            android:launchMode="singleTask"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_03"
+            android:launchMode="singleTask"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_04"
+            android:launchMode="singleTask"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_05"
+            android:launchMode="singleTask"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_06"
+            android:launchMode="singleTask"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_07"
+            android:launchMode="singleTask"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_08"
+            android:launchMode="singleTask"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_09"
+            android:launchMode="singleTask"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_00_T"
+            android:launchMode="singleTask"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_01_T"
+            android:launchMode="singleTask"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SGTKStub_02_T"
+            android:launchMode="singleTask"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_00"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_01"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_02"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_03"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_04"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_05"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_06"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_07"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_08"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_09"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_00_T"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_01_T"
+            android:launchMode="singleInstance"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent"
+            android:name="com.tencent.tinker.loader.hotplug.ActivityStubs.SIStub_02_T"
+            android:launchMode="singleInstance"/>
+        <meta-data
+            android:name="tinker_version"
+            android:value="1.9.13"/>
+        <meta-data
+            android:name="TINKER_ID"
+            android:value="2.0.20134118.119-c4e253-base"/>
+        <meta-data
+            android:name="TINKER_PATCH_APPLICATION"
+            android:value="com.ecarx.AndroidApplication"/>
+    </application>
+</manifest>
